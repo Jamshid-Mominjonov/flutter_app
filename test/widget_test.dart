@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:task/main.dart';
 
 void main() {
-  testWidgets('Drawer opens with menu items', (WidgetTester tester) async {
+  testWidgets('Projects list opens Shoes shop', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    await tester.tap(find.byTooltip('Open navigation menu'));
+    expect(find.text('Shoes shop user flow'), findsOneWidget);
+    expect(find.text('Drawer'), findsOneWidget);
+
+    await tester.tap(find.text('Shoes shop user flow'));
     await tester.pumpAndSettle();
 
-    expect(find.text('My main account'), findsOneWidget);
-    expect(find.text('Wallets (2)'), findsOneWidget);
-    expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('Air Max 90'), findsOneWidget);
   });
 }

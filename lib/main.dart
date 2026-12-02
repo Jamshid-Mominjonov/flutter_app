@@ -1,205 +1,102 @@
 import 'package:flutter/material.dart';
 
+import 'bottom_nav.dart' as bottom_nav;
+import 'drawer_app.dart' as drawer_app;
+import 'shoes_shop.dart' as shoes_shop;
+import 'twitter_drawer.dart' as twitter_drawer;
+
 void main() {
   runApp(const MyApp());
 }
 
-const Color kGreen = Color(0xFF33B888);
-const Color kLightGreen = Color(0xFF8FD8BD);
-const Color kDrawerBg = Color(0xFFF8F9FB);
-const Color kTextDark = Color(0xFF2B2B2B);
+class Project {
+  const Project({
+    required this.title,
+    required this.icon,
+    required this.theme,
+    required this.home,
+    this.routeName,
+  });
+
+  final String title;
+  final IconData icon;
+  final ThemeData Function() theme;
+  final Widget home;
+  final String? routeName;
+}
+
+final List<Project> kProjects = [
+  const Project(
+    title: 'Shoes shop user flow',
+    icon: Icons.shopping_bag_outlined,
+    theme: shoes_shop.shoesTheme,
+    home: shoes_shop.ShoesScreen(),
+    routeName: shoes_shop.ShoesScreen.routeName,
+  ),
+  const Project(
+    title: 'Drawer',
+    icon: Icons.menu,
+    theme: drawer_app.drawerTheme,
+    home: drawer_app.DrawerHomeScreen(),
+  ),
+  const Project(
+    title: 'Twitter Drawer',
+    icon: Icons.flutter_dash,
+    theme: twitter_drawer.twitterTheme,
+    home: twitter_drawer.TwitterHomeScreen(),
+  ),
+  const Project(
+    title: 'Bottom Navigation Bar',
+    icon: Icons.space_dashboard_outlined,
+    theme: bottom_nav.bottomNavTheme,
+    home: bottom_nav.BottomNavScreen(),
+  ),
+];
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Drawer',
+    return const MaterialApp(
+      title: 'Flutter vazifalar',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: kGreen)),
-      home: const HomeScreen(),
+      home: ProjectsScreen(),
     );
   }
 }
 
-class MenuItem {
-  const MenuItem(this.title, this.icon);
+class ProjectsScreen extends StatelessWidget {
+  const ProjectsScreen({super.key});
 
-  final String title;
-  final IconData icon;
-}
-
-const List<MenuItem> kMainItems = [
-  MenuItem('Home', Icons.home),
-  MenuItem('Account (3)', Icons.currency_exchange),
-  MenuItem('Wallets (2)', Icons.account_balance_wallet),
-  MenuItem('Dashboard', Icons.pie_chart),
-  MenuItem('Networks', Icons.hub),
-];
-
-const List<MenuItem> kBottomItems = [
-  MenuItem('Settings', Icons.settings),
-  MenuItem('Logout', Icons.radio_button_unchecked),
-];
-
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _selected = 0;
-
-  void _select(int index) {
-    Navigator.of(context).pop();
-    setState(() => _selected = index);
-  }
-
-  void _onBottomItem(MenuItem item) {
-    Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${item.title} bosildi')),
+  void _open(BuildContext context, Project project) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: RouteSettings(name: project.routeName),
+        builder: (_) => Theme(data: project.theme(), child: project.home),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final current = kMainItems[_selected];
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: kGreen,
-        foregroundColor: Colors.white,
-        title: Text(current.title),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text('Connected', style: TextStyle(color: Colors.white)),
+      appBar: AppBar(title: const Text('Flutter vazifalar')),
+      body: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: kProjects.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final project = kProjects[index];
+          return Card(
+            child: ListTile(
+              leading: Icon(project.icon),
+              title: Text(project.title),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _open(context, project),
             ),
-          ),
-        ],
-      ),
-      drawer: _buildDrawer(),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(current.icon, size: 80, color: kGreen),
-            const SizedBox(height: 16),
-            Text(
-              current.title,
-              style: const TextStyle(
-                color: kTextDark,
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDrawer() {
-    return Drawer(
-      backgroundColor: kDrawerBg,
-      shape: const RoundedRectangleBorder(),
-      child: Column(
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 16),
-          for (var i = 0; i < kMainItems.length; i++)
-            _drawerTile(
-              kMainItems[i],
-              selected: i == _selected,
-              iconColor: kGreen,
-              onTap: () => _select(i),
-            ),
-          const Spacer(),
-          for (final item in kBottomItems)
-            _drawerTile(
-              item,
-              iconColor: kLightGreen,
-              onTap: () => _onBottomItem(item),
-            ),
-          const SizedBox(height: 32),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      width: double.infinity,
-      color: kGreen,
-      padding: EdgeInsets.fromLTRB(
-        24,
-        MediaQuery.of(context).padding.top + 36,
-        24,
-        28,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: const Icon(Icons.qr_code_2, size: 50, color: Colors.black),
-          ),
-          const SizedBox(height: 18),
-          const Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'My main account',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              Icon(Icons.arrow_drop_down, color: Colors.white, size: 30),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            '3524.14 SMC',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.75),
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _drawerTile(
-    MenuItem item, {
-    required Color iconColor,
-    required VoidCallback onTap,
-    bool selected = false,
-  }) {
-    return ListTile(
-      onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
-      leading: Icon(item.icon, color: iconColor, size: 28),
-      horizontalTitleGap: 32,
-      title: Text(
-        item.title,
-        style: TextStyle(
-          color: selected ? kGreen : kTextDark,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+          );
+        },
       ),
     );
   }
