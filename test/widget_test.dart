@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task/main.dart';
 
 void main() {
-  testWidgets('Splash opens onboarding', (WidgetTester tester) async {
+  testWidgets('Shoes list is shown', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
-    await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle();
 
-    expect(find.text('Enjoy a seamless\nexperience.'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Shoes'), findsOneWidget);
+    expect(find.text('Air Max 90'), findsOneWidget);
   });
 }

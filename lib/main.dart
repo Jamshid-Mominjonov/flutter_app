@@ -1,15 +1,15 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
-const Color kBlue = Color(0xFF2B52C4);
-const Color kGreen = Color(0xFF00C97A);
-const Color kNavy = Color(0xFF0D1F5C);
-const Color kSky = Color(0xFF12A4F0);
+const Color kNavy = Color(0xFF1E1650);
+const Color kPurple = Color(0xFF8B55D9);
+const Color kMint = Color(0xFF9DF5DC);
+const Color kLavender = Color(0xFFC3C8F7);
+const Color kGrey = Color(0xFFEEF0F7);
+const Color kIconGrey = Color(0xFF9A9CAE);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -17,561 +17,659 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'User Flow',
+      title: 'Shoes',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: kBlue,
-        colorScheme: ColorScheme.fromSeed(seedColor: kBlue),
-      ),
-      home: const SplashScreen(),
-    );
-  }
-}
-
-void goTo(BuildContext context, Widget screen) {
-  Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
-}
-
-void showMessage(BuildContext context, String text) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(text)));
-}
-
-class FlowScaffold extends StatelessWidget {
-  const FlowScaffold({super.key, required this.body, this.bottom});
-
-  final Widget body;
-  final Widget? bottom;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: kBlue,
-      appBar: Navigator.of(context).canPop()
-          ? AppBar(
-              backgroundColor: kBlue,
-              foregroundColor: Colors.white,
-              elevation: 0,
-            )
-          : null,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(32, 24, 32, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: body),
-              if (bottom != null) Center(child: bottom),
-            ],
-          ),
+        scaffoldBackgroundColor: Colors.white,
+        colorScheme: ColorScheme.fromSeed(seedColor: kPurple),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.white,
+          foregroundColor: kNavy,
+          elevation: 0,
         ),
       ),
+      home: const ShoesScreen(),
     );
   }
 }
 
-class PillButton extends StatelessWidget {
-  const PillButton({
-    super.key,
-    required this.text,
-    required this.onPressed,
-    this.color = kGreen,
+class Shoe {
+  const Shoe(this.name, this.brand, this.price);
+
+  final String name;
+  final String brand;
+  final double price;
+}
+
+const List<Shoe> kShoes = [
+  Shoe('Air Max 90', 'Nike', 120),
+  Shoe('Ultraboost 22', 'Adidas', 180),
+  Shoe('Classic Leather', 'Reebok', 75),
+  Shoe('Chuck Taylor', 'Converse', 60),
+  Shoe('Old Skool', 'Vans', 70),
+];
+
+class Customer {
+  const Customer({
+    required this.name,
+    required this.surname,
+    required this.email,
+    required this.phone,
+    required this.address,
   });
 
+  final String name;
+  final String surname;
+  final String email;
+  final String phone;
+  final String address;
+}
+
+class CartModel extends ChangeNotifier {
+  final Map<Shoe, int> items = {};
+
+  int get count => items.values.fold(0, (a, b) => a + b);
+
+  double get total =>
+      items.entries.fold(0, (sum, e) => sum + e.key.price * e.value);
+
+  void add(Shoe shoe) {
+    items[shoe] = (items[shoe] ?? 0) + 1;
+    notifyListeners();
+  }
+
+  void remove(Shoe shoe) {
+    final quantity = items[shoe] ?? 0;
+    if (quantity <= 1) {
+      items.remove(shoe);
+    } else {
+      items[shoe] = quantity - 1;
+    }
+    notifyListeners();
+  }
+
+  void clear() {
+    items.clear();
+    notifyListeners();
+  }
+}
+
+final CartModel cart = CartModel();
+
+String money(double value) => '\$${value.toStringAsFixed(2)}';
+
+const TextStyle kTitleStyle = TextStyle(
+  color: kNavy,
+  fontSize: 26,
+  fontWeight: FontWeight.bold,
+);
+
+Future<bool?> askYesNo(BuildContext context, String question) {
+  return showDialog<bool>(
+    context: context,
+    builder: (context) => Dialog(
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Transform.rotate(
+              angle: 0.785,
+              child: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  color: kMint,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Transform.rotate(
+                  angle: -0.785,
+                  child: const Icon(Icons.help_outline, color: kNavy, size: 34),
+                ),
+              ),
+            ),
+            const SizedBox(height: 28),
+            Text(
+              question,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: kNavy,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: kNavy,
+                      side: const BorderSide(color: kNavy),
+                      minimumSize: const Size.fromHeight(48),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text('NO'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: kPurple,
+                      minimumSize: const Size.fromHeight(48),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text('YES'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class MainButton extends StatelessWidget {
+  const MainButton({super.key, required this.text, required this.onPressed});
+
   final String text;
-  final VoidCallback onPressed;
-  final Color color;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 240,
+      width: double.infinity,
       height: 52,
-      child: ElevatedButton(
+      child: FilledButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          shape: const StadiumBorder(),
+        style: FilledButton.styleFrom(
+          backgroundColor: kLavender,
+          foregroundColor: kNavy,
+          disabledBackgroundColor: kGrey,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
         child: Text(
           text,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
       ),
     );
   }
 }
 
-class PillField extends StatelessWidget {
-  const PillField({
-    super.key,
-    required this.controller,
-    this.hint,
-    this.obscure = false,
-    this.autofocus = false,
-    this.keyboardType = TextInputType.text,
-  });
+class ImagePlaceholder extends StatelessWidget {
+  const ImagePlaceholder({super.key, this.size = 52});
 
-  final TextEditingController controller;
-  final String? hint;
-  final bool obscure;
-  final bool autofocus;
-  final TextInputType keyboardType;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      alignment: Alignment.center,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(26),
+        color: kGrey,
+        borderRadius: BorderRadius.circular(8),
       ),
-      child: TextField(
-        controller: controller,
-        obscureText: obscure,
-        obscuringCharacter: '*',
-        autofocus: autofocus,
-        keyboardType: keyboardType,
-        style: const TextStyle(fontSize: 16, color: kNavy),
-        decoration: InputDecoration(
-          hintText: hint,
-          border: InputBorder.none,
-          isDense: true,
-        ),
+      child: Icon(Icons.image_outlined, color: kIconGrey, size: size * 0.6),
+    );
+  }
+}
+
+class ItemRow extends StatelessWidget {
+  const ItemRow({
+    super.key,
+    required this.shoe,
+    this.subtitle,
+    this.trailing,
+  });
+
+  final Shoe shoe;
+  final String? subtitle;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          const ImagePlaceholder(),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  shoe.name,
+                  style: const TextStyle(
+                    color: kNavy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle ?? '${shoe.brand} · ${money(shoe.price)}',
+                  style: const TextStyle(color: kIconGrey, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          if (trailing != null) trailing!,
+        ],
       ),
     );
   }
 }
 
-const TextStyle kTitle = TextStyle(
-  color: Colors.white,
-  fontSize: 20,
-  fontWeight: FontWeight.w600,
-);
+class SquareIconButton extends StatelessWidget {
+  const SquareIconButton({super.key, required this.icon, required this.onTap});
 
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
-
-  @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const OnboardingScreen(page: 0)),
-      );
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: kBlue,
-      body: Center(
+    return Material(
+      color: kLavender,
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
         child: SizedBox(
-          width: 44,
-          height: 44,
-          child: CircularProgressIndicator(color: kGreen, strokeWidth: 3),
+          width: 34,
+          height: 34,
+          child: Icon(icon, color: kNavy, size: 20),
         ),
       ),
     );
   }
 }
 
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key, required this.page});
+class ShoesScreen extends StatelessWidget {
+  const ShoesScreen({super.key});
 
-  final int page;
-
-  static const List<String> _texts = [
-    'Enjoy a seamless\nexperience.',
-    'Simplify your\ndaily life.',
-    'Access benefits.',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: Center(
-        child: Text(_texts[page], textAlign: TextAlign.center, style: kTitle),
-      ),
-      bottom: PillButton(
-        text: 'Next',
-        onPressed: () => goTo(
-          context,
-          page < _texts.length - 1
-              ? OnboardingScreen(page: page + 1)
-              : const WelcomeScreen(),
-        ),
-      ),
-    );
-  }
-}
-
-class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            'Welcome',
-            style: TextStyle(color: Colors.white, fontSize: 30),
-          ),
-          const SizedBox(height: 48),
-          PillButton(
-            text: 'Login',
-            onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => const HomeScreen()),
-              (route) => false,
-            ),
-          ),
-          const SizedBox(height: 16),
-          PillButton(
-            text: 'Register',
-            color: kNavy,
-            onPressed: () => goTo(context, const UsernameScreen()),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class UsernameScreen extends StatefulWidget {
-  const UsernameScreen({super.key});
-
-  @override
-  State<UsernameScreen> createState() => _UsernameScreenState();
-}
-
-class _UsernameScreenState extends State<UsernameScreen> {
-  final _controller = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Username', style: kTitle),
-          const SizedBox(height: 16),
-          PillField(controller: _controller, hint: 'name', autofocus: true),
-        ],
-      ),
-      bottom: _controller.text.trim().isEmpty
-          ? null
-          : PillButton(
-              text: 'Register',
-              color: kNavy,
-              onPressed: () => goTo(context, const PasswordScreen()),
-            ),
-    );
-  }
-}
-
-class PasswordScreen extends StatefulWidget {
-  const PasswordScreen({super.key});
-
-  @override
-  State<PasswordScreen> createState() => _PasswordScreenState();
-}
-
-class _PasswordScreenState extends State<PasswordScreen> {
-  final _password = TextEditingController();
-  final _confirm = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _password.addListener(() => setState(() {}));
-    _confirm.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _password.dispose();
-    _confirm.dispose();
-    super.dispose();
-  }
-
-  void _done() {
-    if (_password.text.length < 6) {
-      showMessage(context, 'Parol kamida 6 ta belgidan iborat bo\'lsin');
-    } else if (_password.text != _confirm.text) {
-      showMessage(context, 'Parollar bir xil emas');
-    } else {
-      goTo(context, const EmailScreen());
+  Future<void> _addToCart(BuildContext context, Shoe shoe) async {
+    cart.add(shoe);
+    final more = await askYesNo(context, 'Add more items?');
+    if (more == false && context.mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CartScreen()),
+      );
     }
   }
-
-  @override
-  Widget build(BuildContext context) {
-    final filled = _password.text.isNotEmpty && _confirm.text.isNotEmpty;
-    return FlowScaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Password', style: kTitle),
-          const SizedBox(height: 16),
-          PillField(controller: _password, obscure: true, autofocus: true),
-          const SizedBox(height: 16),
-          PillField(controller: _confirm, obscure: true),
-          const SizedBox(height: 16),
-          if (filled) Center(child: PillButton(text: 'Done', onPressed: _done)),
-        ],
-      ),
-    );
-  }
-}
-
-class EmailScreen extends StatefulWidget {
-  const EmailScreen({super.key});
-
-  @override
-  State<EmailScreen> createState() => _EmailScreenState();
-}
-
-class _EmailScreenState extends State<EmailScreen> {
-  final _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _register() {
-    final email = _controller.text.trim();
-    final valid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
-    if (!valid) {
-      showMessage(context, 'To\'g\'ri email kiriting');
-      return;
-    }
-    goTo(context, LinkSentScreen(email: email));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Email', style: kTitle),
-          const SizedBox(height: 16),
-          PillField(
-            controller: _controller,
-            hint: 'name@email.com',
-            autofocus: true,
-            keyboardType: TextInputType.emailAddress,
-          ),
-        ],
-      ),
-      bottom: PillButton(text: 'Register', color: kNavy, onPressed: _register),
-    );
-  }
-}
-
-class LinkSentScreen extends StatelessWidget {
-  const LinkSentScreen({super.key, required this.email});
-
-  final String email;
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text('We sent you a link.', style: kTitle),
-          const SizedBox(height: 20),
-          GestureDetector(
-            onTap: () => showMessage(context, 'Havola $email ga qayta yuborildi'),
-            child: const Text(
-              'Resend',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                decoration: TextDecoration.underline,
-                decorationColor: Colors.white,
-              ),
-            ),
-          ),
-        ],
-      ),
-      bottom: PillButton(
-        text: 'Go to Email',
-        onPressed: () => goTo(context, const CongratsScreen()),
-      ),
-    );
-  }
-}
-
-class CongratsScreen extends StatelessWidget {
-  const CongratsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return FlowScaffold(
-      body: const Center(
-        child: Text(
-          'Congrats!',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 30,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      bottom: PillButton(
-        text: 'Choose your\npreferences',
-        color: kSky,
-        onPressed: () => goTo(context, const PreferencesScreen()),
-      ),
-    );
-  }
-}
-
-class PreferencesScreen extends StatefulWidget {
-  const PreferencesScreen({super.key});
-
-  @override
-  State<PreferencesScreen> createState() => _PreferencesScreenState();
-}
-
-class _PreferencesScreenState extends State<PreferencesScreen> {
-  static const List<IconData> _icons = [
-    Icons.music_note,
-    Icons.sports_soccer,
-    Icons.movie,
-    Icons.restaurant,
-    Icons.flight,
-    Icons.menu_book,
-    Icons.brush,
-    Icons.computer,
-    Icons.fitness_center,
-    Icons.pets,
-  ];
-
-  final Set<int> _selected = {};
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBlue,
       appBar: AppBar(
-        backgroundColor: kBlue,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            GridView.builder(
-              padding: const EdgeInsets.fromLTRB(32, 8, 32, 110),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
+        title: const Text('Shoes', style: kTitleStyle),
+        centerTitle: false,
+        actions: [
+          ListenableBuilder(
+            listenable: cart,
+            builder: (context, _) => IconButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const CartScreen()),
               ),
-              itemCount: _icons.length,
-              itemBuilder: (context, index) {
-                final selected = _selected.contains(index);
-                final fade = 1.0 - (index ~/ 2) * 0.12;
-                return GestureDetector(
-                  onTap: () => setState(() {
-                    selected ? _selected.remove(index) : _selected.add(index);
-                  }),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? Colors.white
-                          : Colors.white.withValues(alpha: 0.6 * fade),
-                      borderRadius: BorderRadius.circular(18),
-                      border: selected
-                          ? Border.all(color: kGreen, width: 3)
-                          : null,
-                    ),
-                    child: Icon(
-                      _icons[index],
-                      size: 40,
-                      color: selected ? kGreen : kBlue,
+              icon: Badge(
+                isLabelVisible: cart.count > 0,
+                backgroundColor: kPurple,
+                label: Text('${cart.count}'),
+                child: const Icon(Icons.shopping_cart_outlined),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        itemCount: kShoes.length,
+        itemBuilder: (context, index) {
+          final shoe = kShoes[index];
+          return ItemRow(
+            shoe: shoe,
+            trailing: SquareIconButton(
+              icon: Icons.add,
+              onTap: () => _addToCart(context, shoe),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class CartScreen extends StatelessWidget {
+  const CartScreen({super.key});
+
+  Future<void> _checkout(BuildContext context) async {
+    final hasAccount = await askYesNo(context, 'Do you have an account?');
+    if (hasAccount == null || !context.mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => hasAccount
+            ? const FinishOrderScreen(customer: null)
+            : const RegisterScreen(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Cart', style: kTitleStyle),
+        centerTitle: false,
+      ),
+      body: ListenableBuilder(
+        listenable: cart,
+        builder: (context, _) {
+          if (cart.items.isEmpty) {
+            return const Center(
+              child: Text(
+                'Savat bo\'sh',
+                style: TextStyle(color: kIconGrey, fontSize: 16),
+              ),
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            child: Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    children: cart.items.entries
+                        .map(
+                          (e) => ItemRow(
+                            shoe: e.key,
+                            subtitle: '${e.value} × ${money(e.key.price)}',
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SquareIconButton(
+                                  icon: Icons.remove,
+                                  onTap: () => cart.remove(e.key),
+                                ),
+                                const SizedBox(width: 8),
+                                SquareIconButton(
+                                  icon: Icons.add,
+                                  onTap: () => cart.add(e.key),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+                const Divider(color: kGrey, thickness: 2),
+                TotalRow(total: cart.total),
+                const SizedBox(height: 24),
+                MainButton(
+                  text: 'Check out',
+                  onPressed: () => _checkout(context),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class TotalRow extends StatelessWidget {
+  const TotalRow({super.key, required this.total});
+
+  final double total;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          const Text(
+            'Total',
+            style: TextStyle(color: kIconGrey, fontSize: 16),
+          ),
+          const Spacer(),
+          Text(
+            money(total),
+            style: const TextStyle(
+              color: kNavy,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _surname = TextEditingController();
+  final _email = TextEditingController();
+  final _phone = TextEditingController();
+  final _address = TextEditingController();
+
+  @override
+  void dispose() {
+    for (final c in [_name, _surname, _email, _phone, _address]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    final customer = Customer(
+      name: _name.text.trim(),
+      surname: _surname.text.trim(),
+      email: _email.text.trim(),
+      phone: _phone.text.trim(),
+      address: _address.text.trim(),
+    );
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => FinishOrderScreen(customer: customer),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Register', style: kTitleStyle),
+        centerTitle: false,
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+          children: [
+            _field(_name, 'Name'),
+            _field(_surname, 'Surname'),
+            _field(
+              _email,
+              'Email',
+              keyboardType: TextInputType.emailAddress,
+              validator: (v) =>
+                  RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v!.trim())
+                      ? null
+                      : 'To\'g\'ri email kiriting',
+            ),
+            _field(_phone, 'Phone', keyboardType: TextInputType.phone),
+            _field(_address, 'Address'),
+            const SizedBox(height: 24),
+            MainButton(text: 'Register', onPressed: _submit),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _field(
+    TextEditingController controller,
+    String hint, {
+    TextInputType keyboardType = TextInputType.text,
+    String? Function(String?)? validator,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TextFormField(
+        controller: controller,
+        keyboardType: keyboardType,
+        validator: validator ??
+            (v) => v == null || v.trim().isEmpty ? '$hint kiriting' : null,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(color: kIconGrey),
+          filled: true,
+          fillColor: kGrey,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide.none,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class FinishOrderScreen extends StatelessWidget {
+  const FinishOrderScreen({super.key, required this.customer});
+
+  final Customer? customer;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = cart.items.entries.toList();
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Finish order', style: kTitleStyle),
+        centerTitle: false,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  ...entries.map(
+                    (e) => ItemRow(
+                      shoe: e.key,
+                      subtitle: '${e.value} × ${money(e.key.price)}',
                     ),
                   ),
-                );
-              },
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 32,
-              child: Center(
-                child: PillButton(
-                  text: 'Done',
-                  onPressed: () {
-                    if (_selected.isEmpty) {
-                      showMessage(context, 'Kamida bittasini tanlang');
-                      return;
-                    }
-                    Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute(builder: (_) => const HomeScreen()),
-                      (route) => false,
-                    );
-                  },
-                ),
+                  const Divider(color: kGrey, thickness: 2),
+                  TotalRow(total: cart.total),
+                  const SizedBox(height: 8),
+                  if (customer != null) ...[
+                    _info('${customer!.name} ${customer!.surname}'),
+                    _info(customer!.email),
+                    _info(customer!.phone),
+                    _info(customer!.address),
+                  ] else
+                    _info('Hisobingizdagi ma\'lumotlar bo\'yicha yetkaziladi'),
+                ],
               ),
+            ),
+            MainButton(
+              text: 'Confirm order',
+              onPressed: entries.isEmpty
+                  ? null
+                  : () {
+                      cart.clear();
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (_) => const SuccessScreen()),
+                        (route) => false,
+                      );
+                    },
             ),
           ],
         ),
       ),
     );
   }
+
+  Widget _info(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text(text, style: const TextStyle(color: kIconGrey, fontSize: 15)),
+    );
+  }
 }
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class SuccessScreen extends StatelessWidget {
+  const SuccessScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: kBlue,
-      body: Center(
-        child: Icon(Icons.home, color: Colors.white, size: 110),
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Spacer(),
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  border: Border.all(color: kPurple, width: 4),
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Icon(Icons.check, color: kNavy, size: 64),
+              ),
+              const SizedBox(height: 32),
+              const Text(
+                'Buyurtma qabul qilindi!',
+                style: TextStyle(
+                  color: kNavy,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              MainButton(
+                text: 'Back to shop',
+                onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const ShoesScreen()),
+                  (route) => false,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
