@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'bottom_nav.dart' as bottom_nav;
+import 'contrast_web.dart' as contrast_web;
 import 'drawer_app.dart' as drawer_app;
 import 'shoes_shop.dart' as shoes_shop;
+import 'sweet_home.dart' as sweet_home;
 import 'twitter_drawer.dart' as twitter_drawer;
 
 void main() {
@@ -50,6 +52,18 @@ final List<Project> kProjects = [
     icon: Icons.space_dashboard_outlined,
     theme: bottom_nav.bottomNavTheme,
     home: bottom_nav.BottomNavScreen(),
+  ),
+  const Project(
+    title: 'My Sweet Home',
+    icon: Icons.cottage_outlined,
+    theme: sweet_home.sweetHomeTheme,
+    home: sweet_home.SweetHomeScreen(),
+  ),
+  const Project(
+    title: 'Contrast',
+    icon: Icons.contrast,
+    theme: contrast_web.contrastTheme,
+    home: contrast_web.ContrastScreen(),
   ),
 ];
 
