@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'bottom_nav.dart' as bottom_nav;
+import 'chip_styles.dart' as chip_styles;
+import 'chips_screen.dart' as chips_screen;
 import 'contrast_web.dart' as contrast_web;
+import 'create_task.dart' as create_task;
 import 'drawer_app.dart' as drawer_app;
+import 'payment_method.dart' as payment_method;
+import 'pick_amenities.dart' as pick_amenities;
+import 'plan_department.dart' as plan_department;
+import 'promo_code.dart' as promo_code;
+import 'select_members.dart' as select_members;
 import 'shoes_shop.dart' as shoes_shop;
 import 'sweet_home.dart' as sweet_home;
 import 'twitter_drawer.dart' as twitter_drawer;
@@ -64,6 +72,54 @@ final List<Project> kProjects = [
     icon: Icons.contrast,
     theme: contrast_web.contrastTheme,
     home: contrast_web.ContrastScreen(),
+  ),
+  const Project(
+    title: 'Chip styles',
+    icon: Icons.style_outlined,
+    theme: chip_styles.chipStylesTheme,
+    home: chip_styles.ChipStylesScreen(),
+  ),
+  const Project(
+    title: 'Chips',
+    icon: Icons.label_outline,
+    theme: chips_screen.chipsTheme,
+    home: chips_screen.ChipsScreen(),
+  ),
+  const Project(
+    title: 'Create new task',
+    icon: Icons.add_task,
+    theme: create_task.createTaskTheme,
+    home: create_task.TasksScreen(),
+  ),
+  const Project(
+    title: 'Choose payment method',
+    icon: Icons.credit_card,
+    theme: payment_method.paymentTheme,
+    home: payment_method.PaymentScreen(),
+  ),
+  const Project(
+    title: 'Pick Amenities (Dropdown)',
+    icon: Icons.arrow_drop_down_circle_outlined,
+    theme: pick_amenities.amenitiesTheme,
+    home: pick_amenities.PickAmenitiesScreen(),
+  ),
+  const Project(
+    title: 'Pro Plan & Department',
+    icon: Icons.local_shipping_outlined,
+    theme: plan_department.planTheme,
+    home: plan_department.PlanDepartmentScreen(),
+  ),
+  const Project(
+    title: 'Promo Code',
+    icon: Icons.card_giftcard,
+    theme: promo_code.promoTheme,
+    home: promo_code.PromoScreen(),
+  ),
+  const Project(
+    title: 'Select members',
+    icon: Icons.group_add_outlined,
+    theme: select_members.selectMembersTheme,
+    home: select_members.SelectMembersScreen(),
   ),
 ];
 
