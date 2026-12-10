@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'login_flow.dart' as login_flow;
+import 'merge_words.dart' as merge_words;
 import 'tolki_chat.dart' as tolki_chat;
 
 void main() {
@@ -35,6 +36,12 @@ final List<Project> kProjects = [
     icon: Icons.sms_outlined,
     theme: tolki_chat.tolkiTheme,
     home: tolki_chat.TolkiStartScreen(),
+  ),
+  const Project(
+    title: 'Merge Words (o\'yin)',
+    icon: Icons.extension_outlined,
+    theme: merge_words.mergeWordsTheme,
+    home: merge_words.MergeWordsScreen(),
   ),
 ];
 
