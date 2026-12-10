@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'furniture_slivers.dart' as furniture_slivers;
 import 'login_flow.dart' as login_flow;
 import 'merge_words.dart' as merge_words;
 import 'tolki_chat.dart' as tolki_chat;
@@ -42,6 +43,12 @@ final List<Project> kProjects = [
     icon: Icons.extension_outlined,
     theme: merge_words.mergeWordsTheme,
     home: merge_words.MergeWordsScreen(),
+  ),
+  const Project(
+    title: 'Furniture (Slivers)',
+    icon: Icons.chair_outlined,
+    theme: furniture_slivers.furnitureTheme,
+    home: furniture_slivers.FurnitureScreen(),
   ),
 ];
 
