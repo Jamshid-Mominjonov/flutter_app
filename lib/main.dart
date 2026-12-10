@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'furniture_slivers.dart' as furniture_slivers;
 import 'login_flow.dart' as login_flow;
 import 'merge_words.dart' as merge_words;
+import 'task_planner.dart' as task_planner;
 import 'tolki_chat.dart' as tolki_chat;
 
 void main() {
@@ -49,6 +50,12 @@ final List<Project> kProjects = [
     icon: Icons.chair_outlined,
     theme: furniture_slivers.furnitureTheme,
     home: furniture_slivers.FurnitureScreen(),
+  ),
+  const Project(
+    title: 'Task Planner (super_sliver_list)',
+    icon: Icons.event_note_outlined,
+    theme: task_planner.taskPlannerTheme,
+    home: task_planner.TaskPlannerScreen(),
   ),
 ];
 
