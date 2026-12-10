@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'login_flow.dart' as login_flow;
+import 'tolki_chat.dart' as tolki_chat;
 
 void main() {
   runApp(const MyApp());
@@ -28,6 +29,12 @@ final List<Project> kProjects = [
     icon: Icons.login,
     theme: login_flow.loginTheme,
     home: login_flow.LoginScreen(),
+  ),
+  const Project(
+    title: 'Tolki (telefon va SMS kod)',
+    icon: Icons.sms_outlined,
+    theme: tolki_chat.tolkiTheme,
+    home: tolki_chat.TolkiStartScreen(),
   ),
 ];
 
