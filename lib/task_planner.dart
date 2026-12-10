@@ -118,7 +118,7 @@ class _TaskPlannerScreenState extends State<TaskPlannerScreen> {
   );
   final Map<DateTime, List<Task>> _tasks = {};
   final _scrollController = ScrollController();
-  final _daysController = ScrollController(initialScrollOffset: 2 * 72 - 16);
+  final _daysController = ScrollController(initialScrollOffset: 128.0);
   final _listController = ListController();
   String _query = '';
   bool _searching = false;
@@ -461,7 +461,13 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
       initialTime: start ? _start : _end,
     );
     if (picked == null) return;
-    setState(() => start ? _start = picked : _end = picked);
+    setState(() {
+      if (start) {
+        _start = picked;
+      } else {
+        _end = picked;
+      }
+    });
   }
 
   void _save() {

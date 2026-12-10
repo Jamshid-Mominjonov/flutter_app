@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'furniture_slivers.dart' as furniture_slivers;
-import 'login_flow.dart' as login_flow;
-import 'merge_words.dart' as merge_words;
+import 'shapes_advanced.dart' as shapes_advanced;
+import 'shapes_basic.dart' as shapes_basic;
+import 'shapes_lines.dart' as shapes_lines;
 import 'task_planner.dart' as task_planner;
 import 'tolki_chat.dart' as tolki_chat;
 
@@ -28,22 +29,10 @@ class Project {
 
 final List<Project> kProjects = [
   const Project(
-    title: 'Login Process',
-    icon: Icons.login,
-    theme: login_flow.loginTheme,
-    home: login_flow.LoginScreen(),
-  ),
-  const Project(
     title: 'Tolki (telefon va SMS kod)',
     icon: Icons.sms_outlined,
     theme: tolki_chat.tolkiTheme,
     home: tolki_chat.TolkiStartScreen(),
-  ),
-  const Project(
-    title: 'Merge Words (o\'yin)',
-    icon: Icons.extension_outlined,
-    theme: merge_words.mergeWordsTheme,
-    home: merge_words.MergeWordsScreen(),
   ),
   const Project(
     title: 'Furniture (Slivers)',
@@ -56,6 +45,24 @@ final List<Project> kProjects = [
     icon: Icons.event_note_outlined,
     theme: task_planner.taskPlannerTheme,
     home: task_planner.TaskPlannerScreen(),
+  ),
+  const Project(
+    title: 'CustomPaint 1: chiziq, plus, X',
+    icon: Icons.add,
+    theme: shapes_lines.shapesLinesTheme,
+    home: shapes_lines.ShapesLinesScreen(),
+  ),
+  const Project(
+    title: 'CustomPaint 2: doira, kvadrat, uchburchak',
+    icon: Icons.category_outlined,
+    theme: shapes_basic.shapesBasicTheme,
+    home: shapes_basic.ShapesBasicScreen(),
+  ),
+  const Project(
+    title: 'CustomPaint 3: romb, olti burchak, 3D quti',
+    icon: Icons.hexagon_outlined,
+    theme: shapes_advanced.shapesAdvancedTheme,
+    home: shapes_advanced.ShapesAdvancedScreen(),
   ),
 ];
 
