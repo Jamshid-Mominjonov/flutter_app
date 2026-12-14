@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'furniture_slivers.dart' as furniture_slivers;
-import 'shapes_advanced.dart' as shapes_advanced;
-import 'shapes_basic.dart' as shapes_basic;
-import 'shapes_lines.dart' as shapes_lines;
-import 'task_planner.dart' as task_planner;
-import 'tolki_chat.dart' as tolki_chat;
+import 'ball_explicit_builtin.dart' as ball_explicit_builtin;
+import 'ball_explicit_custom.dart' as ball_explicit_custom;
+import 'ball_implicit_builtin.dart' as ball_implicit_builtin;
+import 'ball_implicit_custom.dart' as ball_implicit_custom;
+import 'heart_explicit_builtin.dart' as heart_explicit_builtin;
+import 'heart_explicit_custom.dart' as heart_explicit_custom;
+import 'heart_implicit_builtin.dart' as heart_implicit_builtin;
+import 'heart_implicit_custom.dart' as heart_implicit_custom;
 
 void main() {
   runApp(const MyApp());
@@ -29,40 +31,52 @@ class Project {
 
 final List<Project> kProjects = [
   const Project(
-    title: 'Tolki (telefon va SMS kod)',
-    icon: Icons.sms_outlined,
-    theme: tolki_chat.tolkiTheme,
-    home: tolki_chat.TolkiStartScreen(),
+    title: '1. Koptok: built-in implicit',
+    icon: Icons.sports_soccer,
+    theme: ball_implicit_builtin.implicitBuiltInTheme,
+    home: ball_implicit_builtin.ImplicitBuiltInScreen(),
   ),
   const Project(
-    title: 'Furniture (Slivers)',
-    icon: Icons.chair_outlined,
-    theme: furniture_slivers.furnitureTheme,
-    home: furniture_slivers.FurnitureScreen(),
+    title: '2. Koptok: custom implicit',
+    icon: Icons.tune,
+    theme: ball_implicit_custom.implicitCustomTheme,
+    home: ball_implicit_custom.ImplicitCustomScreen(),
   ),
   const Project(
-    title: 'Task Planner (super_sliver_list)',
-    icon: Icons.event_note_outlined,
-    theme: task_planner.taskPlannerTheme,
-    home: task_planner.TaskPlannerScreen(),
+    title: '3. Koptok: built-in explicit',
+    icon: Icons.play_circle_outline,
+    theme: ball_explicit_builtin.explicitBuiltInTheme,
+    home: ball_explicit_builtin.ExplicitBuiltInScreen(),
   ),
   const Project(
-    title: 'CustomPaint 1: chiziq, plus, X',
-    icon: Icons.add,
-    theme: shapes_lines.shapesLinesTheme,
-    home: shapes_lines.ShapesLinesScreen(),
+    title: '4. Koptok: custom explicit',
+    icon: Icons.auto_graph,
+    theme: ball_explicit_custom.explicitCustomTheme,
+    home: ball_explicit_custom.ExplicitCustomScreen(),
   ),
   const Project(
-    title: 'CustomPaint 2: doira, kvadrat, uchburchak',
-    icon: Icons.category_outlined,
-    theme: shapes_basic.shapesBasicTheme,
-    home: shapes_basic.ShapesBasicScreen(),
+    title: '5. Yurak: built-in implicit',
+    icon: Icons.favorite_border,
+    theme: heart_implicit_builtin.heartImplicitBuiltInTheme,
+    home: heart_implicit_builtin.HeartImplicitBuiltInScreen(),
   ),
   const Project(
-    title: 'CustomPaint 3: romb, olti burchak, 3D quti',
-    icon: Icons.hexagon_outlined,
-    theme: shapes_advanced.shapesAdvancedTheme,
-    home: shapes_advanced.ShapesAdvancedScreen(),
+    title: '6. Yurak: custom implicit',
+    icon: Icons.favorite,
+    theme: heart_implicit_custom.heartImplicitCustomTheme,
+    home: heart_implicit_custom.HeartImplicitCustomScreen(),
+  ),
+  const Project(
+    title: '7. Yurak: built-in explicit',
+    icon: Icons.monitor_heart_outlined,
+    theme: heart_explicit_builtin.heartExplicitBuiltInTheme,
+    home: heart_explicit_builtin.HeartExplicitBuiltInScreen(),
+  ),
+  const Project(
+    title: '8. Yurak: custom explicit',
+    icon: Icons.monitor_heart,
+    theme: heart_explicit_custom.heartExplicitCustomTheme,
+    home: heart_explicit_custom.HeartExplicitCustomScreen(),
   ),
 ];
 

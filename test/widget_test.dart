@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task/main.dart';
 
 void main() {
-  testWidgets('Projects list opens CustomPaint lines', (WidgetTester tester) async {
+  testWidgets('Projects list shows ball and heart animations', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    await tester.tap(find.text('CustomPaint 1: chiziq, plus, X'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Line'), findsOneWidget);
+    expect(find.text('1. Koptok: built-in implicit'), findsOneWidget);
+    expect(find.text('5. Yurak: built-in implicit'), findsOneWidget);
   });
 }
