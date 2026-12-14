@@ -8,6 +8,7 @@ import 'heart_explicit_builtin.dart' as heart_explicit_builtin;
 import 'heart_explicit_custom.dart' as heart_explicit_custom;
 import 'heart_implicit_builtin.dart' as heart_implicit_builtin;
 import 'heart_implicit_custom.dart' as heart_implicit_custom;
+import 'shopin_flow.dart' as shopin_flow;
 
 void main() {
   runApp(const MyApp());
@@ -77,6 +78,12 @@ final List<Project> kProjects = [
     icon: Icons.monitor_heart,
     theme: heart_explicit_custom.heartExplicitCustomTheme,
     home: heart_explicit_custom.HeartExplicitCustomScreen(),
+  ),
+  const Project(
+    title: '9. Shopin: Welcome va Product',
+    icon: Icons.shopping_bag_outlined,
+    theme: shopin_flow.shopinTheme,
+    home: shopin_flow.WelcomeScreen(),
   ),
 ];
 
