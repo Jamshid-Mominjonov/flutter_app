@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'cart_checkout.dart' as cart_checkout;
+import 'password_reset.dart' as password_reset;
 import 'sign_in_up.dart' as sign_in_up;
 
 void main() {
@@ -36,6 +37,13 @@ final List<Project> kProjects = [
     icon: Icons.login,
     theme: sign_in_up.signInUpTheme,
     home: sign_in_up.SignInScreen(),
+  ),
+  const Project(
+    title: 'Password Reset',
+    icon: Icons.lock_reset,
+    theme: password_reset.passwordResetTheme,
+    home: password_reset.PasswordResetScreen(),
+    routeName: password_reset.kResetStartRoute,
   ),
 ];
 
