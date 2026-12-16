@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'cart_checkout.dart' as cart_checkout;
 import 'password_reset.dart' as password_reset;
+import 'shopper_app.dart' as shopper_app;
 import 'sign_in_up.dart' as sign_in_up;
 
 void main() {
@@ -44,6 +45,12 @@ final List<Project> kProjects = [
     theme: password_reset.passwordResetTheme,
     home: password_reset.PasswordResetScreen(),
     routeName: password_reset.kResetStartRoute,
+  ),
+  const Project(
+    title: 'Provider Shopper',
+    icon: Icons.storefront_outlined,
+    theme: shopper_app.shopperTheme,
+    home: shopper_app.ShopperRoot(),
   ),
 ];
 
