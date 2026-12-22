@@ -1,0 +1,321 @@
+{
+  "@@locale": "en",
+  "appTitle": "Shopin",
+  "@appTitle": {},
+  "language": "Language",
+  "@language": {},
+  "systemLanguage": "System language",
+  "@systemLanguage": {},
+  "back": "Back",
+  "@back": {},
+  "next": "Next",
+  "@next": {},
+  "cancel": "Cancel",
+  "@cancel": {},
+  "delete": "Delete",
+  "@delete": {},
+  "change": "Change",
+  "@change": {},
+  "save": "Save",
+  "@save": {},
+  "send": "Send",
+  "@send": {},
+  "increase": "Increase",
+  "@increase": {},
+  "decrease": "Decrease",
+  "@decrease": {},
+  "fieldRequired": "This field is required",
+  "@fieldRequired": {},
+  "invalidEmail": "Enter a valid email",
+  "@invalidEmail": {},
+  "passwordTooShort": "Password must be at least {min} characters",
+  "@passwordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordsDontMatch": "Passwords do not match",
+  "@passwordsDontMatch": {},
+  "emailLabel": "Email",
+  "@emailLabel": {},
+  "passwordLabel": "Password",
+  "@passwordLabel": {},
+  "showPassword": "Show password",
+  "@showPassword": {},
+  "hidePassword": "Hide password",
+  "@hidePassword": {},
+  "welcomeTagline": "Amazing shopping",
+  "@welcomeTagline": {},
+  "welcomeSubtitle": "Experience a new way\nof shopping",
+  "@welcomeSubtitle": {},
+  "explore": "Explore",
+  "@explore": {},
+  "signInTitle": "Sign In",
+  "@signInTitle": {},
+  "signInButton": "Sign In",
+  "@signInButton": {},
+  "signInWithFacebook": "Sign in with Facebook",
+  "@signInWithFacebook": {},
+  "noAccount": "Don't have an account?",
+  "@noAccount": {},
+  "signUpLink": "Sign Up",
+  "@signUpLink": {},
+  "haveAccount": "Already have an account?",
+  "@haveAccount": {},
+  "forgotPassword": "Forgot password?",
+  "@forgotPassword": {},
+  "wrongCredentials": "Incorrect email or password",
+  "@wrongCredentials": {},
+  "demoHint": "Demo: {email} / {password}",
+  "@demoHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "facebookHeader": "Log in With Facebook",
+  "@facebookHeader": {},
+  "facebookPermissions": "{app} will receive:\nyour public profile and friends list.",
+  "@facebookPermissions": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "continueButton": "Continue",
+  "@continueButton": {},
+  "facebookNoPost": "This doesn't let the app post to Facebook",
+  "@facebookNoPost": {},
+  "signUpTitle": "Sign Up",
+  "@signUpTitle": {},
+  "signUpButton": "Sign Up",
+  "@signUpButton": {},
+  "nameLabel": "Name",
+  "@nameLabel": {},
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {},
+  "emailTaken": "This email is already registered",
+  "@emailTaken": {},
+  "congratulations": "Congratulations",
+  "@congratulations": {},
+  "accountCreated": "{name}, your account has been\nsuccessfully created.",
+  "@accountCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordResetTitle": "Password Reset",
+  "@passwordResetTitle": {},
+  "passwordResetBody": "Enter your email address. We'll send\na link to reset your password.",
+  "@passwordResetBody": {},
+  "instructionsSentTitle": "Instructions sent!",
+  "@instructionsSentTitle": {},
+  "instructionsSentBody": "Check your inbox ({email}) and follow the\ninstructions to reset your password.",
+  "@instructionsSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "goToEmail": "Go to Email",
+  "@goToEmail": {},
+  "emailSubject": "Recover account",
+  "@emailSubject": {},
+  "inbox": "Inbox",
+  "@inbox": {},
+  "emailTo": "to {email}",
+  "@emailTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailHeadline": "Reset your Shopin\npassword",
+  "@emailHeadline": {},
+  "emailGreeting": "Hi {name},",
+  "@emailGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emailBody": "We've received a request to reset your password. Click the button below to set up a new password.",
+  "@emailBody": {},
+  "emailExpires": "This link will expire in 1 hour. If you didn't initiate this change, please email us.",
+  "@emailExpires": {},
+  "resetPasswordButton": "Reset Password",
+  "@resetPasswordButton": {},
+  "newPasswordTitle": "New Password",
+  "@newPasswordTitle": {},
+  "newPasswordLabel": "New Password",
+  "@newPasswordLabel": {},
+  "passwordSavedBody": "You successfully reset your password.\nPlease use your new password to sign in.",
+  "@passwordSavedBody": {},
+  "strengthVeryWeak": "Very weak",
+  "@strengthVeryWeak": {},
+  "strengthWeak": "Weak",
+  "@strengthWeak": {},
+  "strengthMedium": "Medium",
+  "@strengthMedium": {},
+  "strengthGood": "Good",
+  "@strengthGood": {},
+  "strengthStrong": "Strong",
+  "@strengthStrong": {},
+  "productListTitle": "Product List",
+  "@productListTitle": {},
+  "searchHint": "Search products",
+  "@searchHint": {},
+  "categoryNew": "New",
+  "@categoryNew": {},
+  "categoryFurniture": "Furniture",
+  "@categoryFurniture": {},
+  "categoryElectronic": "Electronic",
+  "@categoryElectronic": {},
+  "categoryFashion": "Fashion",
+  "@categoryFashion": {},
+  "categorySport": "Sport",
+  "@categorySport": {},
+  "nothingFound": "Nothing found",
+  "@nothingFound": {},
+  "productOrangeChair": "Orange Chair",
+  "@productOrangeChair": {},
+  "productBicycle": "City Bicycle",
+  "@productBicycle": {},
+  "productSpeaker": "Smart Speaker",
+  "@productSpeaker": {},
+  "productBackpack": "Rains Backpack Pacific",
+  "@productBackpack": {},
+  "productTableLamp": "Camber Table Lamp",
+  "@productTableLamp": {},
+  "productHeadphones": "Headphones",
+  "@productHeadphones": {},
+  "addToCart": "Add to Cart",
+  "@addToCart": {},
+  "reviewsCount": "{count, plural, =0{No reviews} =1{1 review} other{{count} reviews}}",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTitle": "Reviews({count})",
+  "@reviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewedOn": "Reviewed on {date}",
+  "@reviewedOn": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "yourCart": "Your Cart",
+  "@yourCart": {},
+  "itemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkOut": "Check Out",
+  "@checkOut": {},
+  "deleteAll": "Delete all",
+  "@deleteAll": {},
+  "emptyCartTitle": "Empty Cart",
+  "@emptyCartTitle": {},
+  "emptyCartMessage": "Are you sure you want to delete all items in your cart?",
+  "@emptyCartMessage": {},
+  "deleteItemTitle": "Delete \"{name}\"",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItemMessage": "Are you sure you want to delete \"{name}\" from your cart?",
+  "@deleteItemMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartEmpty": "Your cart is empty",
+  "@cartEmpty": {},
+  "lookingForIdeas": "Looking for ideas?",
+  "@lookingForIdeas": {},
+  "exploreProducts": "Explore New Products",
+  "@exploreProducts": {},
+  "shippingAddressTitle": "Shipping Address",
+  "@shippingAddressTitle": {},
+  "countryLabel": "Country",
+  "@countryLabel": {},
+  "cityLabel": "Town / City",
+  "@cityLabel": {},
+  "postcodeLabel": "Postcode",
+  "@postcodeLabel": {},
+  "streetLabel": "Street",
+  "@streetLabel": {},
+  "addressNote": "We will use this address for delivery. You can change it before placing the order.",
+  "@addressNote": {},
+  "countryUzbekistan": "Uzbekistan",
+  "@countryUzbekistan": {},
+  "countryGermany": "Germany",
+  "@countryGermany": {},
+  "countryRussia": "Russia",
+  "@countryRussia": {},
+  "countryUsa": "United States",
+  "@countryUsa": {},
+  "paymentMethodTitle": "Payment Method",
+  "@paymentMethodTitle": {},
+  "nameOnCard": "Name on card",
+  "@nameOnCard": {},
+  "paypalAccount": "PayPal account",
+  "@paypalAccount": {},
+  "cardNumber": "Card number",
+  "@cardNumber": {},
+  "cardNumberError": "Enter 16 digits",
+  "@cardNumberError": {},
+  "expiryDate": "Expiry date",
+  "@expiryDate": {},
+  "expiryError": "Use MM/YY format",
+  "@expiryError": {},
+  "cvvError": "Enter 3 digits",
+  "@cvvError": {},
+  "defaultPayment": "Set as your default payment method",
+  "@defaultPayment": {},
+  "checkoutTitle": "Checkout",
+  "@checkoutTitle": {},
+  "paymentSection": "Payment",
+  "@paymentSection": {},
+  "reviewProducts": "Review Products",
+  "@reviewProducts": {},
+  "placeOrder": "Place Order",
+  "@placeOrder": {},
+  "orderPlaced": "Your order has been successfully\nplaced.",
+  "@orderPlaced": {},
+  "continueShopping": "Continue Shopping",
+  "@continueShopping": {}
+}
