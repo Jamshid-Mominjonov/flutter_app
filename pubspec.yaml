@@ -34,8 +34,6 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  provider: ^6.1.5
-  go_router: ^17.0.1
 
 dev_dependencies:
   flutter_test:
@@ -47,11 +45,6 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  test: any
-  flutter_driver:
-    sdk: flutter
-  integration_test:
-    sdk: flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -65,7 +58,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/shopper/
+    - assets/diamond.png
 
 
 
