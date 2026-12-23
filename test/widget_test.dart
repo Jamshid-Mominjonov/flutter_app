@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:task/app.dart';
 
 void main() {
-  testWidgets('Login page: CANCEL clears fields, NEXT opens home',
+  testWidgets('Login: CANCEL clears fields, NEXT opens the product grid',
       (WidgetTester tester) async {
     await tester.pumpWidget(const ShrineApp());
 
@@ -19,6 +19,12 @@ void main() {
 
     await tester.tap(find.text('NEXT'));
     await tester.pumpAndSettle();
-    expect(find.text('You did it!'), findsOneWidget);
+
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byIcon(Icons.menu), findsOneWidget);
+    expect(find.byIcon(Icons.search), findsOneWidget);
+    expect(find.byIcon(Icons.tune), findsOneWidget);
+    expect(find.byType(Card), findsWidgets);
+    expect(find.text('Vagabond sack'), findsOneWidget);
   });
 }
