@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n/app_localizations.dart';
-import 'cart_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 
 const Color kIndigo = Color(0xFF3B33C7);
@@ -231,9 +231,7 @@ class CartButton extends StatelessWidget {
       listenable: shop,
       builder: (context, _) => IconButton(
         tooltip: context.l10n.yourCart,
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const CartScreen()),
-        ),
+        onPressed: context.openCart,
         icon: Badge(
           isLabelVisible: shop.count > 0,
           backgroundColor: kIndigo,

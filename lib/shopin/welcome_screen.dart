@@ -1,23 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'auth_screens.dart';
-import 'cart_screens.dart';
-import 'product_screens.dart';
-import 'state.dart';
+import 'routes.dart';
 import 'widgets.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
-
-  void _explore(BuildContext context) {
-    final next = shop.signedIn ? const ProductListScreen() : const SignInScreen();
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        settings: RouteSettings(name: shop.signedIn ? kProductListRoute : null),
-        builder: (_) => next,
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +74,7 @@ class WelcomeScreen extends StatelessWidget {
                         const Spacer(flex: 4),
                         PrimaryButton(
                           text: l10n.explore,
-                          onPressed: () => _explore(context),
+                          onPressed: context.explore,
                         ),
                       ],
                     ),

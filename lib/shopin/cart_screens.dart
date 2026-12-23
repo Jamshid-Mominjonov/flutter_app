@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'checkout_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 import 'widgets.dart';
-
-void backToProductList(BuildContext context) {
-  Navigator.of(context).popUntil(
-    (route) => route.isFirst || route.settings.name == kProductListRoute,
-  );
-}
-
-const String kProductListRoute = '/products';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -79,7 +71,7 @@ class CartScreen extends StatelessWidget {
           const Spacer(),
           PrimaryButton(
             text: l10n.exploreProducts,
-            onPressed: () => backToProductList(context),
+            onPressed: () => context.backToProductList(),
           ),
         ],
       ),
@@ -129,9 +121,7 @@ class CartScreen extends StatelessWidget {
           child: PrimaryButton(
             text: l10n.checkOut,
             subtitle: formatPrice(context, shop.total),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const ShippingAddressScreen()),
-            ),
+            onPressed: context.openShippingAddress,
           ),
         ),
       ],

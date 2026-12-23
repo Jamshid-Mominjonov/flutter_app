@@ -1,20 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'cart_screens.dart';
-import 'password_reset_screens.dart';
-import 'product_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 import 'widgets.dart';
-
-void openProductList(BuildContext context) {
-  Navigator.of(context).pushAndRemoveUntil(
-    MaterialPageRoute(
-      settings: const RouteSettings(name: kProductListRoute),
-      builder: (_) => const ProductListScreen(),
-    ),
-    (route) => route.isFirst,
-  );
-}
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key, this.initialEmail = ''});
@@ -43,26 +31,22 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() => _wrong = false);
     if (!_formKey.currentState!.validate()) return;
     if (shop.signIn(_email.text, _password.text)) {
-      openProductList(context);
+      context.openProductList();
     } else {
       setState(() => _wrong = true);
     }
   }
 
   Future<void> _facebook() async {
-    final ok = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const FacebookSignInScreen()),
-    );
-    if (ok == true && mounted) {
+    final ok = await context.openFacebookSignIn();
+    if (ok && mounted) {
       shop.signInWithFacebook();
-      openProductList(context);
+      context.openProductList();
     }
   }
 
   Future<void> _signUp() async {
-    final email = await Navigator.of(context).push<String>(
-      MaterialPageRoute(builder: (_) => const SignUpScreen()),
-    );
+    final email = await context.openSignUp();
     if (email != null) {
       _email.text = email;
       _password.clear();
@@ -154,12 +138,7 @@ class _SignInScreenState extends State<SignInScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        PasswordResetScreen(initialEmail: _email.text),
-                  ),
-                ),
+                onPressed: () => context.openPasswordReset(_email.text),
                 style: TextButton.styleFrom(foregroundColor: kIndigo),
                 child: Text(l10n.forgotPassword),
               ),
@@ -308,12 +287,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     shop.signUp(_name.text, _email.text, _password.text);
-    final goSignIn = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => AccountCreatedScreen(name: _name.text.trim()),
-      ),
+    final goSignIn = await context.openAccountCreated(
+      _name.text.trim(),
     );
-    if (goSignIn == true && mounted) {
+    if (goSignIn && mounted) {
       Navigator.pop(context, _email.text.trim());
     }
   }

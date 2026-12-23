@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import 'routes.dart';
 import 'state.dart';
-import 'welcome_screen.dart';
 import 'widgets.dart';
 
 void main() {
@@ -31,7 +31,8 @@ class ShopinApp extends StatelessWidget {
           }
           return const Locale('uz');
         },
-        home: const WelcomeScreen(),
+        initialRoute: Routes.welcome,
+        onGenerateRoute: AppRouter.onGenerateRoute,
       ),
     );
   }

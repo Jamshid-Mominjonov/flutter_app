@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'cart_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 import 'widgets.dart';
 
@@ -27,9 +27,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 
   void _open(Product product) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => ProductDetailsScreen(product: product)),
-    );
+    context.openProductDetails(product);
   }
 
   @override
@@ -248,11 +246,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   children: [
                     Stars(rating: product.rating, size: 20),
                     TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => ReviewsScreen(product: product),
-                        ),
-                      ),
+                      onPressed: () => context.openReviews(product),
                       child: Text(l10n.reviewsCount(product.reviewCount)),
                     ),
                   ],
@@ -261,9 +255,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   text: l10n.addToCart,
                   onPressed: () {
                     shop.add(product);
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const CartScreen()),
-                    );
+                    context.openCart();
                   },
                 ),
               ],

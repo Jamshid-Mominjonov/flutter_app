@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
-import 'cart_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 import 'widgets.dart';
 
@@ -67,9 +67,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
     if (widget.editing) {
       Navigator.pop(context);
     } else {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const PaymentMethodScreen()),
-      );
+      context.openPaymentMethod();
     }
   }
 
@@ -166,9 +164,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
     if (widget.editing) {
       Navigator.pop(context);
     } else {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const CheckoutScreen()),
-      );
+      context.openCheckout();
     }
   }
 
@@ -267,16 +263,14 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
-  Future<void> _edit(Widget screen) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+  Future<void> _edit(Future<void> Function() open) async {
+    await open();
     if (mounted) setState(() {});
   }
 
   void _placeOrder() {
     shop.clearCart();
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const OrderPlacedScreen()),
-    );
+    context.openOrderPlaced();
   }
 
   @override
@@ -293,7 +287,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           const SizedBox(height: 12),
           _section(
             l10n.shippingAddressTitle,
-            onChange: () => _edit(const ShippingAddressScreen(editing: true)),
+            onChange: () => _edit(context.editShippingAddress),
             body: address == null
                 ? '-'
                 : '${address.street}, ${address.postcode} ${address.city}, '
@@ -302,7 +296,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           const Divider(height: 28),
           _section(
             l10n.paymentSection,
-            onChange: () => _edit(const PaymentMethodScreen(editing: true)),
+            onChange: () => _edit(context.editPaymentMethod),
             body: payment == null
                 ? '-'
                 : payment.type == PaymentType.paypal
@@ -373,7 +367,7 @@ class OrderPlacedScreen extends StatelessWidget {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) backToProductList(context);
+        if (!didPop) context.backToProductList();
       },
       child: Scaffold(
         backgroundColor: kPeach,
@@ -408,7 +402,7 @@ class OrderPlacedScreen extends StatelessWidget {
                     const Spacer(),
                     PrimaryButton(
                       text: l10n.continueShopping,
-                      onPressed: () => backToProductList(context),
+                      onPressed: () => context.backToProductList(),
                     ),
                   ],
                 ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'auth_screens.dart';
+import 'routes.dart';
 import 'state.dart';
 import 'widgets.dart';
 
@@ -25,11 +25,7 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
 
   void _send() {
     if (!_formKey.currentState!.validate()) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => InstructionsSentScreen(email: _email.text.trim()),
-      ),
-    );
+    context.openInstructionsSent(_email.text.trim());
   }
 
   @override
@@ -127,9 +123,7 @@ class InstructionsSentScreen extends StatelessWidget {
           const SizedBox(height: 24),
           PrimaryButton(
             text: l10n.goToEmail,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => ResetEmailScreen(email: email)),
-            ),
+            onPressed: () => context.openResetEmail(email),
           ),
         ],
       ),
@@ -201,9 +195,7 @@ class ResetEmailScreen extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: FilledButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => NewPasswordScreen(email: email)),
-              ),
+              onPressed: () => context.openNewPassword(email),
               style: FilledButton.styleFrom(
                 backgroundColor: kIndigo,
                 minimumSize: const Size(160, 44),
@@ -257,9 +249,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
   void _save() {
     if (!_formKey.currentState!.validate()) return;
     shop.resetPassword(widget.email, _password.text);
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => PasswordSavedScreen(email: widget.email)),
-    );
+    context.openPasswordSaved(widget.email);
   }
 
   @override
@@ -352,10 +342,7 @@ class PasswordSavedScreen extends StatelessWidget {
           const SizedBox(height: 24),
           PrimaryButton(
             text: l10n.signInButton,
-            onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (_) => SignInScreen(initialEmail: email)),
-              (route) => route.isFirst,
-            ),
+            onPressed: () => context.restartAtSignIn(email),
           ),
         ],
       ),
